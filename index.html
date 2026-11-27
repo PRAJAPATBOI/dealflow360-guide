@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealFlow360 सीखो – Project + Viva Guide (Hindi)</title>
+<meta name="description" content="DealFlow360 internship project की पूरी समझ हिंदी में: flow, architecture, calculators और 60+ viva questions.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2233;--mute:#5d667c;--line:#e2e6ef;--brand:#3b4fd8;--brand2:#eef0ff;--ok:#12805c;--okbg:#e6f6ef;--warn:#a15c00;--warnbg:#fff3dc;--bad:#b3261e;--badbg:#fde8e6;--code:#f1f3f9}
+:root[data-theme=dark]{--bg:#0f1320;--card:#181d2e;--ink:#e8ebf5;--mute:#9aa3ba;--line:#2a3148;--brand:#8c9bff;--brand2:#222a4a;--ok:#5fd3a8;--okbg:#143328;--warn:#f0b866;--warnbg:#3a2c12;--bad:#ff8f86;--badbg:#3d1a18;--code:#222840}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans Devanagari","Nirmala UI","Mangal",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--brand)}
+header.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:980px;margin:auto;padding:10px 16px;display:flex;gap:10px;align-items:center}
+.logo{font-weight:800;font-size:17px;white-space:nowrap}
+.logo span{color:var(--brand)}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mute);font-size:14px;padding:6px 10px;border-radius:8px}
+nav a:hover{background:var(--brand2);color:var(--brand)}
+button{font:inherit;cursor:pointer}
+.tbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 10px}
+main{max-width:980px;margin:auto;padding:16px}
+.hero{background:linear-gradient(135deg,#3b4fd8,#6a3fd0);color:#fff;border-radius:18px;padding:28px 22px;margin:8px 0 22px}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,5vw,36px);line-height:1.3}
+.hero p{margin:0 0 14px;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:14px}
+.cta{display:inline-block;background:#fff;color:#3b4fd8;font-weight:700;text-decoration:none;border-radius:10px;padding:9px 16px;margin:14px 8px 0 0}
+.cta.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
+section{margin:0 0 26px;scroll-margin-top:70px}
+h2{font-size:24px;margin:26px 0 10px;line-height:1.35}
+h3{font-size:18px;margin:18px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.note{border-left:4px solid var(--brand);background:var(--brand2);border-radius:8px;padding:10px 14px;margin:12px 0}
+.tip{border-left-color:var(--ok);background:var(--okbg)}
+.warn{border-left-color:var(--warn);background:var(--warnbg)}
+code{background:var(--code);padding:1px 6px;border-radius:5px;font:14px/1.5 Consolas,Menlo,monospace;direction:ltr}
+pre{background:var(--code);border-radius:10px;padding:12px;overflow-x:auto;font:13.5px/1.55 Consolas,Menlo,monospace}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--brand2)}
+.flow{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;counter-increment:s}
+.step b{display:block;color:var(--brand)}
+.step b::before{content:counter(s) ". "}
+.step small{color:var(--mute);display:block;line-height:1.5}
+.layers div{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;margin:0 0 4px;text-align:center}
+.layers .arr{border:0;background:none;padding:0;color:var(--mute);margin:0}
+.num{font-size:28px;font-weight:800;color:var(--brand);line-height:1.2}
+.stat{text-align:center}
+.stat small{color:var(--mute)}
+label{display:block;font-size:14px;color:var(--mute);margin:8px 0 2px}
+input[type=number],input[type=search],select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.out{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px;margin-top:12px}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}
+.low{background:var(--okbg);color:var(--ok)}.medium{background:var(--warnbg);color:var(--warn)}.high{background:var(--badbg);color:var(--bad)}
+.meter{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;background:var(--brand);transition:width .25s}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.tools input{flex:1;min-width:200px}
+.fbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:14px}
+.fbtn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 14px}
+details.q summary{cursor:pointer;padding:12px 0;font-weight:700;list-style:none;display:flex;gap:10px}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::before{content:"Q";flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand2);color:var(--brand);font-size:13px;display:grid;place-items:center;margin-top:2px}
+details.q[open] summary{border-bottom:1px solid var(--line)}
+details.q .a{padding:10px 0 14px}
+details.q .en{color:var(--mute);font-size:14.5px;border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+.cat{font-size:12px;color:var(--mute);font-weight:400;margin-left:auto;white-space:nowrap}
+.done{opacity:.55}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:24px 16px 40px}
+ul,ol{padding-left:22px;margin:6px 0}
+li{margin:3px 0}
+@media(max-width:560px){body{font-size:15.5px}.bar{padding:8px 10px}main{padding:10px}.hero{padding:20px 16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <div class="logo">Deal<span>Flow</span>360 सीखो</div>
+  <nav>
+    <a href="#kya">Project क्या है</a><a href="#flow">Flow</a><a href="#arch">Architecture</a><a href="#tech">Tech</a>
+    <a href="#modules">Modules</a><a href="#run">Run &amp; Learn</a><a href="#numbers">Numbers</a><a href="#intro">2-min Intro</a><a href="#viva">Viva Q&amp;A</a>
+  </nav>
+  <button class="tbtn" id="theme" title="Dark / Light">🌓</button>
+</div></header>
+
+<main>
+<div class="hero">
+  <h1>DealFlow360 – पूरा Project आसान हिंदी में</h1>
+  <p>Internship (Mitash Digital Solutions, Jaipur · 1 June – 31 July 2026) का project. इस page को ऊपर से नीचे एक बार पढ़ लो, calculators चला के देखो, फिर Viva वाले questions practice करो. Technical शब्द English में ही रखे हैं, क्योंकि viva में वही बोलने हैं.</p>
+  <div class="chips"><span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">React + Astro</span><span class="chip">Tailwind</span><span class="chip">JWT + bcrypt</span><span class="chip">pytest</span><span class="chip">Docker</span></div>
+  <a class="cta" href="https://dealflow360-emqr.onrender.com" target="_blank" rel="noopener">Live Demo खोलो ↗</a>
+  <a class="cta alt" href="https://github.com/PRAJAPATBOI/DeFlow" target="_blank" rel="noopener">Source Code ↗</a>
+  <p style="margin:12px 0 0;font-size:14px">Demo login: <b>admin@dealflow360.in</b> · password <b>Demo@1234</b> (free server है, पहली बार खुलने में 30–60 second लग सकते हैं)</p>
+</div>
+
+<section id="kya">
+<h2>1. Project क्या है? (एक लाइन में)</h2>
+<div class="card">
+<p><b>DealFlow360 एक B2B quote-to-cash web application है.</b> मतलब: जब एक company दूसरी company को माल या service बेचती है, तो <b>quotation बनाने से लेकर payment आने तक</b> का पूरा काम इसी एक software में होता है.</p>
+<p><b>B2B</b> = Business to Business (company → company, जैसे wholesaler → दुकानदार). <b>Quote-to-cash</b> = भाव (quote) देने से पैसा (cash) आने तक.</p>
+</div>
+<h3>देसी example से समझो</h3>
+<div class="card">
+<p>मान लो जयपुर में एक IT hardware का distributor है. एक school उससे 50 computer और 1 साल की AMC (maintenance) का rate पूछता है.</p>
+<ol>
+<li>Salesman Excel में quotation बनाता है, 12% discount लगा देता है.</li>
+<li>इतना discount देने के लिए boss से WhatsApp पर permission लेता है.</li>
+<li>School वाला बोलता है “15% कर दो”. Salesman चुपचाप 15% कर देता है, boss को पता भी नहीं.</li>
+<li>Godown में phone करके पूछता है माल है या नहीं. जयपुर में 30 हैं, बाकी 20 जोधपुर से आएँगे.</li>
+<li>Accountant Tally में फिर से पूरा bill type करता है. AMC का हर महीने का bill कभी-कभी भूल जाता है.</li>
+</ol>
+<p>हर step अलग tool में, हर जगह गलती और देरी. <b>DealFlow360 यही पाँचों काम एक जगह, rule के साथ, record के साथ करता है.</b></p>
+</div>
+<div class="note tip"><b>Viva में बोलने वाली line:</b> “Sir, small and medium businesses में quotation Excel में, approval WhatsApp पर और billing अलग software में होती है. मेरा project इस पूरी chain को एक web application में लाता है, जिसमें हर rule visible है और हर action का audit record है.”</div>
+</section>
+
+<section id="flow">
+<h2>2. पूरा Flow – 6 stage</h2>
+<div class="flow">
+<div class="step"><b>Quote</b><small>Sales rep quotation बनाता है. Price, GST, margin और risk score live दिखता है.</small></div>
+<div class="step"><b>Approve</b><small>Risk score तय करता है: auto-approve, Manager, या Manager + Finance.</small></div>
+<div class="step"><b>Negotiate</b><small>Customer को secure link जाता है. वो accept, decline या counter-offer कर सकता है.</small></div>
+<div class="step"><b>Fulfil</b><small>Order warehouses में बँटता है, stock reserve होता है, कमी हो तो backorder.</small></div>
+<div class="step"><b>Bill</b><small>One-time item का invoice तुरंत. Recurring item का subscription, हर महीने bill.</small></div>
+<div class="step"><b>Collect</b><small>Full/partial payment record, overdue tracking, reports और dashboard.</small></div>
+</div>
+<div class="note">इन सबके ऊपर <b>Governance</b> है: Admin discount की limit और approval के threshold बदल सकता है, users और roles manage करता है, और audit trail देखता है.</div>
+
+<h3>5 Roles – कौन क्या कर सकता है</h3>
+<div class="tw"><table>
+<tr><th>Role</th><th>क्या कर सकता है</th></tr>
+<tr><td><b>Administrator</b></td><td>सब कुछ: policy settings, discount tiers, user management</td></tr>
+<tr><td><b>Sales Manager</b></td><td>Medium-risk deal approve (level 1); catalogue, stock, shipment manage</td></tr>
+<tr><td><b>Sales Rep</b></td><td>सिर्फ़ <u>अपने</u> quotations बनाना, submit करना, भेजना, negotiate करना</td></tr>
+<tr><td><b>Finance</b></td><td>High-risk deal का final approval (level 2); payment record; billing run</td></tr>
+<tr><td><b>Customer</b></td><td>सिर्फ़ portal: अपने quotations और invoices</td></tr>
+</table></div>
+</section>
+
+<section id="arch">
+<h2>3. Architecture – अंदर से कैसे बना है</h2>
+<div class="layers">
+<div><b>Browser</b> – Astro pages + React views + Tailwind CSS &nbsp;|&nbsp; Customer Portal</div>
+<p class="arr">⬇ JSON + JWT token</p>
+<div><b>Routers</b> (FastAPI) – सिर्फ़ HTTP, login check, validation. 6 routers: auth, catalog, quotations, operations, reports, portal</div>
+<p class="arr">⬇</p>
+<div><b>Services</b> – सारे business rules यहाँ. 4 files: <code>pricing.py</code> <code>workflow.py</code> <code>fulfillment.py</code> <code>billing.py</code></div>
+<p class="arr">⬇</p>
+<div><b>Models</b> (SQLAlchemy ORM) – 18 tables + Alembic migrations</div>
+<p class="arr">⬇</p>
+<div><b>Database</b> – SQLite (development/test) या PostgreSQL (Docker/production)</div>
+</div>
+<div class="card">
+<h3>3 design decisions (viva में ज़रूर पूछते हैं “ऐसा क्यों किया?”)</h3>
+<ul>
+<li><b>Routers thin, Services fat.</b> Router में सिर्फ़ request लेना और जवाब देना. असली rule service function में. फ़ायदा: वही function API से, seeder से और test से call होता है, और बिना HTTP के test हो जाता है.</li>
+<li><b>One deployable.</b> FastAPI ही build किया हुआ frontend भी serve करता है. एक process, एक URL, CORS का झंझट नहीं.</li>
+<li><b>Frontend में mock data नहीं.</b> हर screen API से data लेती है, तो जो screen पर है वही database में है.</li>
+</ul>
+</div>
+</section>
+
+<section id="tech">
+<h2>4. Tech Stack – क्या use किया और क्यों</h2>
+<div class="tw"><table>
+<tr><th>Technology</th><th>काम</th><th>क्यों चुना (viva answer)</th></tr>
+<tr><td><b>Python 3.12 + FastAPI</b></td><td>REST API</td><td>Fast है, type hints से automatic validation और <code>/api/docs</code> पर Swagger docs free में मिलते हैं; dependency injection से security code repeat नहीं होता</td></tr>
+<tr><td><b>Pydantic v2</b></td><td>Request validation</td><td>गलत data (negative quantity, छोटा password) database तक पहुँचने से पहले ही reject</td></tr>
+<tr><td><b>SQLAlchemy 2.0</b></td><td>ORM</td><td>Tables को Python class की तरह लिखते हैं; SQLite और PostgreSQL दोनों पर same code चलता है</td></tr>
+<tr><td><b>Alembic</b></td><td>Migrations</td><td>Database schema का version control; table बदले तो script से सब जगह same बदलाव</td></tr>
+<tr><td><b>bcrypt + PyJWT</b></td><td>Security</td><td>Password hash में store; login के बाद signed token, server को session याद नहीं रखना पड़ता</td></tr>
+<tr><td><b>Astro 5 + React 18</b></td><td>Frontend</td><td>Astro हर route की static HTML बनाता है (तेज़ load); React सिर्फ़ interactive हिस्से के लिए</td></tr>
+<tr><td><b>Tailwind CSS</b></td><td>Styling</td><td>Utility classes से जल्दी और consistent design, अलग CSS files कम</td></tr>
+<tr><td><b>pytest + HTTPX</b></td><td>Backend tests</td><td>56 automated tests, 34 second में, in-memory SQLite पर</td></tr>
+<tr><td><b>Puppeteer</b></td><td>Browser tests</td><td>असली browser में हर role की पूरी कहानी चलाकर check</td></tr>
+<tr><td><b>Docker + GitHub Actions</b></td><td>Deploy + CI</td><td>एक command में पूरा system; हर push पर tests अपने-आप चलते हैं</td></tr>
+</table></div>
+</section>
+
+<section id="modules">
+<h2>5. Modules एक-एक करके</h2>
+
+<div class="card"><h3>5.1 Database – 18 tables, 6 group</h3>
+<div class="tw"><table>
+<tr><th>Group</th><th>Tables</th></tr>
+<tr><td>Identity</td><td>users</td></tr>
+<tr><td>Master data</td><td>customers, products, discount_tiers, warehouses, inventory</td></tr>
+<tr><td>Quotation</td><td>quotations, quotation_lines, quotation_events, negotiation_messages</td></tr>
+<tr><td>Fulfilment</td><td>fulfillment_orders, fulfillment_lines</td></tr>
+<tr><td>Billing</td><td>subscriptions, invoices, invoice_lines, payments</td></tr>
+<tr><td>Governance</td><td>audit_logs, app_settings</td></tr>
+</table></div>
+<p><b>दो ज़रूरी बातें:</b> (1) Quotation line में product का price, cost और tax <b>copy (snapshot)</b> होता है, ताकि बाद में catalogue का rate बदले तो पुरानी quotation न बदले. (2) Draft के अलावा quotation edit नहीं होती; बदलाव के लिए <b>नया version</b> बनता है जो parent से जुड़ा रहता है.</p></div>
+
+<div class="card"><h3>5.2 Login और Security</h3>
+<ul>
+<li>Password <b>bcrypt</b> से hash होकर store होता है, plain text कभी नहीं.</li>
+<li>Login पर <b>JWT token</b> मिलता है (HS256 से signed, उसमें user id + role, 8 घंटे valid). हर request के header में यही token जाता है.</li>
+<li><b>Login throttling:</b> 5 minute में 8 गलत password → HTTP 429, थोड़ी देर login बंद. Password guessing धीमी हो जाती है.</li>
+<li><b>RBAC</b> (Role-Based Access Control): <code>require_roles(...)</code> नाम की dependency हर endpoint पर role check करती है.</li>
+<li><b>Ownership check:</b> Rep को सिर्फ़ अपने deals दिखते हैं, customer को सिर्फ़ अपनी company.</li>
+<li>Public sign-up से सिर्फ़ <b>customer</b> account बन सकता है, admin कभी नहीं.</li>
+<li>Customer को भेजे जाने वाले data से <b>cost, margin, risk</b> serializer हटा देता है.</li>
+<li>Production mode में default secret key हो तो app start ही नहीं होता.</li>
+</ul></div>
+
+<div class="card"><h3>5.3 Pricing Engine</h3>
+<p>हर line के लिए: <code>gross = qty × price</code> → <code>discount</code> → <code>net = gross − discount</code> → <code>GST = net × rate</code> → <code>total = net + GST</code>. Margin = <code>(net − cost) / net × 100</code>.</p>
+<p><b>सबसे important बात: पैसे का हिसाब <code>Decimal</code> में, <code>float</code> में नहीं.</b> Float में 0.1 + 0.2 = 0.30000000000000004 आता है; invoice में एक पैसा भी गलत नहीं चल सकता. Rounding “half-up” 2 decimal तक.</p>
+<p><b>MRR</b> (Monthly Recurring Revenue): quarterly price ÷ 3, annual price ÷ 12, ताकि सब subscription महीने के हिसाब से compare हो सकें. <b>ARR</b> = MRR × 12.</p></div>
+
+<div class="card"><h3>5.4 Risk Score (0–100) – project का दिल</h3>
+<div class="tw"><table>
+<tr><th>Signal</th><th>Max</th><th>Rule</th></tr>
+<tr><td>Discount over policy</td><td>40</td><td>Category की limit से हर 1% ज़्यादा discount = 4 point</td></tr>
+<tr><td>Margin erosion</td><td>30</td><td>Minimum margin (25%) से हर 1% कम = 2 point</td></tr>
+<tr><td>Credit exposure</td><td>25</td><td>Deal, customer की credit limit के 50% से ऊपर जाए तब से शुरू</td></tr>
+<tr><td>Payment terms</td><td>15</td><td>Net-30 से ज़्यादा उधार के दिन; net-90 पर पूरा 15</td></tr>
+</table></div>
+<p><span class="badge low">0–24 Low</span> auto-approve &nbsp; <span class="badge medium">25–54 Medium</span> Sales Manager &nbsp; <span class="badge high">55+ High</span> Manager फिर Finance</p>
+<p>Score के साथ <b>“drivers”</b> भी आते हैं, यानी कारण: “Discounts exceed policy by 5%”. Approver को पता चलता है deal क्यों flag हुई. नीचे calculator में खुद चलाकर देखो.</p></div>
+
+<div class="card"><h3>5.5 Quotation Workflow (State Machine)</h3>
+<pre>draft ──submit──▶ approved            (score &lt; 25, auto)
+draft ──submit──▶ pending_manager ──▶ approved          (medium)
+                  pending_manager ──▶ pending_finance ──▶ approved   (high)
+approved ──send──▶ sent ◀──▶ negotiating
+sent ──▶ accepted ──▶ orders + invoices + subscriptions
+sent ──▶ declined / expired        pending ──▶ rejected</pre>
+<p><b>State machine</b> मतलब: quotation हमेशा किसी एक तय state में होती है और सिर्फ़ तय रास्तों से ही अगली state में जा सकती है. जैसे train सिर्फ़ पटरी पर चलती है.</p>
+<ul>
+<li>बिना line के submit नहीं.</li><li>Rep अपनी ही quotation approve नहीं कर सकता.</li>
+<li>Reject या “changes requested” पर comment ज़रूरी.</li><li>Expired quotation accept नहीं होती.</li>
+<li>हर transition पर <b>event</b> (history) और <b>audit log</b> लिखा जाता है.</li>
+</ul></div>
+
+<div class="card"><h3>5.6 Customer Portal और Negotiation</h3>
+<ul>
+<li>Quotation भेजने पर <b>192-bit random token</b> वाला link बनता है. Customer को login नहीं चाहिए, link ही चाबी है.</li>
+<li>Customer: accept, decline, message, या <b>counter-offer</b> (“मुझे 15% चाहिए”). एक समय में एक ही open counter-offer.</li>
+<li>Rep जवाब देने से पहले <b>impact</b> देखता है: नया total, नया margin, नया risk, और re-approval लगेगा या नहीं.</li>
+<li><b>Loophole बंद:</b> अगर counter-offer मानने से risk approved level से ऊपर चला जाए, तो quotation customer के पास नहीं, वापस <b>approval queue</b> में जाती है.</li>
+</ul></div>
+
+<div class="card"><h3>5.7 Split Fulfilment (Greedy Algorithm)</h3>
+<p>Goal: <b>कम से कम shipment</b>, फिर <b>सबसे सस्ता</b>.</p>
+<ol>
+<li>हर warehouse के लिए देखो वो बचे हुए units में से कितने दे सकता है (reserved stock छोड़कर).</li>
+<li>जो सबसे ज़्यादा units cover करे उसे चुनो. Tie हो तो सस्ता shipping. दूसरे region का warehouse 1.4× महँगा और +2 दिन.</li>
+<li>Repeat, जब तक सब पूरा न हो जाए.</li>
+<li>जो बच गया वो <b>backorder</b>.</li>
+</ol>
+<p><b>Reserved vs Quantity:</b> Accept होते ही stock <i>reserve</i> होता है (वादा), ship होने पर <i>घटता</i> है. इससे एक ही माल दो customer को promise नहीं होता. Order: planned → picking → shipped → delivered.</p></div>
+
+<div class="card"><h3>5.8 Billing और Proration</h3>
+<ul>
+<li>One-time items → एक invoice तुरंत.</li>
+<li>हर recurring line → एक <b>subscription</b> + पहला invoice.</li>
+<li>Billing हमेशा <b>महीने की 1 तारीख</b> से anchor. बीच महीने में शुरू हो तो सिर्फ़ बचे दिनों का पैसा = <b>proration</b>.</li>
+<li>Example: ₹6,000/month, 16 तारीख से, 30 दिन का महीना → 15 दिन बचे → 15/30 × 6000 = <b>₹3,000</b>.</li>
+<li><b>Idempotent billing run:</b> job दो बार चल जाए तो भी double bill नहीं, क्योंकि invoice बनते ही next billing date उसी transaction में आगे बढ़ जाती है.</li>
+<li>Partial payment allowed; balance से ज़्यादा payment reject; due date के बाद unpaid = overdue.</li>
+</ul></div>
+
+<div class="card"><h3>5.9 Testing और Deployment</h3>
+<ul>
+<li><b>56 backend tests</b> = 17 engine (unit) + 39 API (end-to-end). सब pass, लगभग 34 second.</li>
+<li><b>2 browser scripts</b> (Puppeteer): <i>smoke</i> हर page खोलकर error check करता है; <i>flow</i> rep → manager → customer → fulfilment → finance → admin → mobile की पूरी कहानी चलाता है.</li>
+<li><b>Docker</b> 2-stage build: पहले Node से frontend build, फिर Python image में backend + built frontend.</li>
+<li><b>CI</b> (GitHub Actions): हर push पर tests, migration check और frontend build.</li>
+<li>Live demo <b>Render</b> पर Docker से hosted है.</li>
+</ul></div>
+</section>
+
+<section id="run">
+<h2>6. Run &amp; Learn – खुद चलाकर समझो</h2>
+<div class="grid">
+<div class="card">
+<h3>🧮 Risk Score Calculator</h3>
+<p style="font-size:14px;color:var(--mute);margin:0">Numbers बदलो और देखो approval किसके पास जाएगा. (एक line वाली deal मानकर, वही formula जो <code>pricing.py</code> में है.)</p>
+<label>Quantity</label><input type="number" id="r_qty" value="10" min="0">
+<label>Unit price (₹)</label><input type="number" id="r_price" value="12000" min="0">
+<label>Unit cost (₹)</label><input type="number" id="r_cost" value="8000" min="0">
+<label>Discount दिया (%)</label><input type="number" id="r_disc" value="10" min="0" max="90">
+<label>Policy में allowed discount (%)</label><input type="number" id="r_lim" value="5" min="0">
+<label>GST (%)</label><input type="number" id="r_gst" value="18" min="0">
+<label>Customer credit limit (₹)</label><input type="number" id="r_credit" value="200000" min="0">
+<label>Payment terms (days)</label><input type="number" id="r_days" value="45" min="0">
+<div class="out" id="r_out"></div>
+</div>
+<div class="card">
+<h3>📅 Proration Calculator</h3>
+<p style="font-size:14px;color:var(--mute);margin:0">Subscription बीच महीने में शुरू हो तो पहला bill कितना?</p>
+<label>Plan</label><select id="p_plan"><option value="1">Monthly</option><option value="3">Quarterly</option><option value="12">Annual</option></select>
+<label>Plan price (₹ per period)</label><input type="number" id="p_price" value="6000" min="0">
+<label>Start date</label><input type="date" id="p_date" value="2026-06-16" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit">
+<div class="out" id="p_out"></div>
+<h3 style="margin-top:22px">💻 अपने laptop पर project चलाओ</h3>
+<pre>cd backend
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+cd ../frontend &amp;&amp; npm install &amp;&amp; npm run build
+cd ../backend
+uvicorn app.main:app --port 8000</pre>
+<p style="font-size:14.5px">फिर <code>http://localhost:8000</code> खोलो. Tests: <code>python -m pytest</code>. Demo data reset: <code>python -m app.seed --reset</code>.</p>
+</div>
+</div>
+</section>
+
+<section id="numbers">
+<h2>7. ये Numbers रट लो</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+<div class="card stat"><div class="num">18</div><small>Database tables</small></div>
+<div class="card stat"><div class="num">63</div><small>API endpoints</small></div>
+<div class="card stat"><div class="num">6</div><small>Routers</small></div>
+<div class="card stat"><div class="num">4</div><small>Service modules</small></div>
+<div class="card stat"><div class="num">17</div><small>Frontend pages</small></div>
+<div class="card stat"><div class="num">56</div><small>Tests (17 + 39)</small></div>
+<div class="card stat"><div class="num">5</div><small>User roles</small></div>
+<div class="card stat"><div class="num">11</div><small>Quotation states</small></div>
+<div class="card stat"><div class="num">25 / 55</div><small>Risk thresholds</small></div>
+<div class="card stat"><div class="num">8 hr</div><small>JWT expiry</small></div>
+<div class="card stat"><div class="num">~8000</div><small>Lines of code</small></div>
+<div class="card stat"><div class="num">45</div><small>Working days</small></div>
+</div>
+</section>
+
+<section id="intro">
+<h2>8. “अपने project के बारे में बताओ” – 2 minute का जवाब</h2>
+<div class="card">
+<p><b>Hinglish (जैसे बोलोगे):</b></p>
+<p>“Sir, मैंने अपनी summer internship Mitash Digital Solutions, Jaipur के Web Development and Automation department में की, 1 June से 31 July 2026 तक. वहाँ मैंने <b>DealFlow360</b> नाम का project बनाया, जो एक <b>B2B quote-to-cash platform</b> है.</p>
+<p>इसमें sales representative quotation बनाता है और system live में price, GST, margin और एक <b>0 से 100 का risk score</b> निकालता है. Risk score चार चीज़ों से बनता है: policy से ज़्यादा discount, कम margin, customer की credit limit और लंबे payment terms. Score के हिसाब से quotation auto-approve होती है, या Sales Manager के पास जाती है, या Manager और Finance दोनों के पास.</p>
+<p>Approve होने के बाद customer को एक secure link जाता है जहाँ वो accept, decline या counter-offer कर सकता है. Accept होते ही system order को warehouses में split करता है, stock reserve करता है, invoice बनाता है और recurring items के लिए subscription शुरू करता है.</p>
+<p>Backend मैंने <b>Python FastAPI और SQLAlchemy</b> में बनाया, 18 tables और 63 API endpoints हैं. Frontend <b>Astro, React और Tailwind CSS</b> में है. Business logic अलग service layer में रखा है, इसलिए उसे बिना HTTP के test कर सकते हैं. Project में <b>56 automated tests</b> हैं, Docker से package किया है और GitHub Actions से CI लगाया है.”</p>
+</div>
+<div class="card">
+<p><b>English version:</b></p>
+<p>“Sir, I did my summer internship at Mitash Digital Solutions, Jaipur, in the Web Development and Automation department from 1 June to 31 July 2026. I built DealFlow360, a B2B quote-to-cash platform. A sales representative builds a quotation and the system calculates price, GST, margin and a 0-to-100 risk score in real time. The risk score is based on four signals: discount above policy, margin erosion, credit exposure and payment terms. Depending on the score, the quotation is auto-approved, or goes to the Sales Manager, or to both Manager and Finance. The customer then receives a secure portal link to accept, decline or send a counter-offer. On acceptance, the system splits the order across warehouses, reserves stock, raises invoices and starts subscriptions for recurring items. The backend is in FastAPI and SQLAlchemy with 18 tables and 63 endpoints, the frontend is in Astro, React and Tailwind CSS, and the project has 56 automated tests, Docker packaging and a CI pipeline.”</p>
+</div>
+<div class="note warn"><b>ईमानदारी वाली tip:</b> Viva में वही बोलो जो तुमने सच में किया और समझा है. Examiner एक जवाब के अंदर से अगला सवाल निकालता है. जो चीज़ नहीं पता, साफ़ बोलो “Sir, ये part मैंने use किया है, अंदर की working अभी पढ़ रहा हूँ.” ये गलत जवाब से हमेशा बेहतर है.</div>
+</section>
+
+<section id="viva">
+<h2>9. Viva Questions – जवाब के साथ</h2>
+<p>Question पर click करो तो जवाब खुलेगा. पहले खुद बोलकर try करो, फिर जवाब देखो. जो आ गया उसे “✓ आ गया” mark कर दो (browser में save रहता है).</p>
+<div class="tools">
+  <input type="search" id="search" placeholder="Search: JWT, risk, proration, Docker ...">
+  <button class="tbtn" id="openall">सब खोलो</button>
+  <button class="tbtn" id="closeall">सब बंद</button>
+</div>
+<div class="tools" id="cats"></div>
+<p id="count" style="color:var(--mute);font-size:14px;margin:0"></p>
+<div id="qa"></div>
+</section>
+</main>
+<footer>DealFlow360 learning guide · Ramesh Prajapat · B.E. CSE, MBM University Jodhpur<br>Project: <a href="https://github.com/PRAJAPATBOI/DeFlow">github.com/PRAJAPATBOI/DeFlow</a> · Live: <a href="https://dealflow360-emqr.onrender.com">dealflow360-emqr.onrender.com</a></footer>
+
+<script>
+// ---------- theme ----------
+const root=document.documentElement;
+try{const t=localStorage.getItem('df-theme');if(t)root.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)root.dataset.theme='dark';}catch(e){}
+document.getElementById('theme').onclick=()=>{const n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('df-theme',n)}catch(e){}};
+
+// ---------- risk calculator (same formula as backend/app/services/pricing.py) ----------
+const $=id=>document.getElementById(id), v=id=>Math.max(0,parseFloat($(id).value)||0);
+const inr=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
+function risk(){
+  const gross=r2(v('r_qty')*v('r_price')), disc=r2(gross*v('r_disc')/100), net=gross-disc, gst=r2(net*v('r_gst')/100), total=net+gst, cost=r2(v('r_qty')*v('r_cost'));
+  const margin=net>0?r2((net-cost)/net*100):0;
+  const excess=Math.max(0,v('r_disc')-v('r_lim'));
+  const dP=Math.min(40,excess*4);
+  const mP=net>0?Math.min(30,Math.max(0,(25-margin)*2)):0;
+  const cl=v('r_credit'), ratio=cl>0?total/cl:0;
+  const cP=cl>0?Math.min(25,Math.max(0,(ratio-0.5)*50)):0;
+  const tP=Math.min(15,Math.max(0,(v('r_days')-30)/60*15));
+  const score=r2(Math.min(100,dP+mP+cP+tP));
+  const lvl=score>=55?'high':score>=25?'medium':'low';
+  const who={low:'Auto-approve (किसी की ज़रूरत नहीं)',medium:'Sales Manager approve करेगा',high:'पहले Sales Manager, फिर Finance'}[lvl];
+  $('r_out').innerHTML=`<div>Gross ${inr(gross)} − Discount ${inr(disc)} = <b>Net ${inr(net)}</b></div>
+  <div>GST ${inr(gst)} → <b>Total ${inr(total)}</b> · Margin <b>${margin}%</b></div>
+  <div class="meter"><i style="width:${score}%"></i></div>
+  <div><b>Risk score: ${score}</b> <span class="badge ${lvl}">${lvl.toUpperCase()}</span> → ${who}</div>
+  <div style="font-size:14px;color:var(--mute);margin-top:6px">Discount ${r2(dP)}/40 · Margin ${r2(mP)}/30 · Credit ${r2(cP)}/25 · Terms ${r2(tP)}/15</div>`;
+}
+['r_qty','r_price','r_cost','r_disc','r_lim','r_gst','r_credit','r_days'].forEach(i=>$(i).addEventListener('input',risk));risk();
+
+// ---------- proration calculator (same as backend/app/services/billing.py) ----------
+function pror(){
+  const months=+$('p_plan').value, price=v('p_price'), d=new Date($('p_date').value+'T00:00:00');
+  if(isNaN(d)){$('p_out').textContent='Date चुनो';return}
+  const dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(), day=d.getDate();
+  if(day===1){$('p_out').innerHTML=`1 तारीख से शुरू → proration नहीं. पहला bill पूरा: <b>${inr(price)}</b>`;return}
+  const days=dim-day+1, monthly=price/months, amt=r2(monthly*days/dim);
+  const next=new Date(d.getFullYear(),d.getMonth()+1,1).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  $('p_out').innerHTML=`महीने में ${dim} दिन, बचे दिन = ${dim} − ${day} + 1 = <b>${days}</b><br>Monthly equivalent = ${inr(price)} ÷ ${months} = ${inr(r2(monthly))}<br>पहला bill = ${inr(r2(monthly))} × ${days}/${dim} = <b>${inr(amt)}</b><br><span style="font-size:14px;color:var(--mute)">अगला पूरा bill: ${next} से</span>`;
+}
+['p_plan','p_price','p_date'].forEach(i=>$(i).addEventListener('input',pror));pror();
+
+// ---------- viva questions ----------
+const Q=[
+// Project basics
+["Project","आपका project क्या है? एक line में बताओ.","DealFlow360 एक B2B quote-to-cash web application है. इसमें quotation बनाने, approve कराने, customer से negotiate करने, माल भेजने, bill बनाने और payment लेने तक का पूरा process एक जगह होता है.","DealFlow360 is a B2B quote-to-cash web application that covers quotation, approval, negotiation, fulfilment, billing and payment collection in one system."],
+["Project","Quote-to-cash का मतलब क्या है?","Customer के rate पूछने (quote) से लेकर company को पैसा मिलने (cash) तक की पूरी chain: Quote → Approve → Negotiate → Fulfil → Bill → Collect.","It is the complete chain from giving a price to a customer up to receiving the money."],
+["Project","B2B और B2C में क्या फ़र्क है? आपका project कौन सा है?","B2B = Business to Business, यानी company दूसरी company को बेचती है (wholesaler → retailer). B2C = Business to Consumer, यानी सीधे ग्राहक को (Amazon → आप). मेरा project B2B है, क्योंकि इसमें negotiated price, credit limit, approval और उधार के payment terms होते हैं, जो B2C में नहीं होते.","B2B sells to companies with negotiated prices, credit limits and payment terms; B2C sells directly to consumers at fixed prices. This project is B2B."],
+["Project","ये problem क्यों चुनी? इससे किसे फ़ायदा है?","छोटी-मझली companies में quotation Excel में, approval WhatsApp/email पर और billing अलग software में होती है. इससे देरी, गलती और discount leakage होता है, और management को पता नहीं चलता कौन सी deal कहाँ अटकी है. मेरा system सब एक जगह लाता है, rule और record के साथ.","In SMEs these steps are scattered across spreadsheets, chats and accounting tools, causing delays, errors and uncontrolled discounts. This system unifies them with rules and an audit trail."],
+["Project","CPQ क्या होता है?","CPQ = Configure, Price, Quote. ये वो software category है जो सही product चुनकर, सही price लगाकर quotation बनाती है. Salesforce CPQ, SAP CPQ इसके example हैं. मेरा project CPQ से आगे जाकर billing और collection भी cover करता है.","CPQ stands for Configure-Price-Quote. This project extends beyond CPQ into fulfilment, billing and collections."],
+["Project","आपके project में नया/खास क्या है?","तीन चीज़ें: (1) Explainable risk score, जो बताता है deal risky क्यों है. (2) Negotiation के दौरान re-approval, यानी approve होने के बाद discount चुपचाप नहीं बढ़ सकता. (3) एक ही deal में goods, services और subscription तीनों, और हर एक का सही fulfilment और billing.","An explainable risk score, re-approval when a counter-offer exceeds the approved risk, and mixed deals of goods, services and subscriptions."],
+["Project","Project में कितने users/roles हैं?","5 roles: Administrator, Sales Manager, Sales Representative, Finance और Customer. हर role की permission अलग है.","Five roles: Administrator, Sales Manager, Sales Representative, Finance and Customer."],
+["Project","क्या ये project live है? दिखा सकते हो?","हाँ sir, Render पर Docker से hosted है. Link खोलकर admin@dealflow360.in से login करके dashboard, quote builder और approvals दिखा सकता हूँ. Free server है तो पहली बार 30–60 second लग सकते हैं.","Yes, it is hosted on Render using Docker; I can log in with the demo admin account and show the main screens."],
+
+// Tech
+["Tech Stack","FastAPI क्यों? Django या Flask क्यों नहीं?","FastAPI तीन कारण से: (1) Type hints से request अपने-आप validate होती है. (2) Swagger documentation /api/docs पर automatic बनती है. (3) Dependency injection से login और role check एक line में लग जाता है. Django बड़ा और full-stack framework है, मुझे सिर्फ़ API चाहिए थी. Flask में validation और docs के लिए अलग से libraries जोड़नी पड़तीं.","FastAPI gives automatic validation from type hints, auto-generated OpenAPI docs and dependency injection. Django is heavier than needed for an API, and Flask needs extra libraries for the same features."],
+["Tech Stack","REST API क्या होती है?","REST एक तरीका है जिसमें हर चीज़ (resource) का एक URL होता है और उस पर HTTP methods से काम होता है: GET (पढ़ना), POST (बनाना), PUT/PATCH (बदलना), DELETE (हटाना). Data JSON में आता-जाता है. जैसे GET /api/quotations से सारी quotations मिलती हैं.","REST exposes resources as URLs and uses HTTP methods (GET, POST, PUT/PATCH, DELETE) with JSON data."],
+["Tech Stack","HTTP status codes कौन-कौन से use किए?","200 OK, 201 Created, 401 Unauthorized (login नहीं), 403 Forbidden (permission नहीं), 404 Not Found, 409 Conflict (गलत state में action), 422 Validation error, 429 Too Many Requests (login throttling).","200, 201, 401 (not logged in), 403 (no permission), 404, 409 (invalid state), 422 (validation) and 429 (throttled)."],
+["Tech Stack","401 और 403 में क्या फ़र्क है?","401 = तुम कौन हो पता नहीं (token नहीं है या गलत है). 403 = पता है तुम कौन हो, पर ये काम करने की permission नहीं है. जैसे Sales Rep approve करने की कोशिश करे तो 403.","401 means not authenticated; 403 means authenticated but not allowed."],
+["Tech Stack","Pydantic क्या करता है?","Pydantic आने वाले data को check करता है. Schema में लिखा होता है कौन सा field किस type का है और उसकी limit क्या है. गलत data हो (जैसे quantity negative) तो request database तक पहुँचने से पहले ही 422 error के साथ वापस.","Pydantic validates incoming request data against typed schemas and rejects invalid data with a 422 error."],
+["Tech Stack","ORM क्या है? SQLAlchemy क्यों use किया?","ORM = Object Relational Mapping. इसमें database table को Python class और row को object की तरह use करते हैं, SQL हाथ से नहीं लिखनी पड़ती. फ़ायदे: code साफ़, SQL injection से बचाव, और SQLite से PostgreSQL पर जाने में code नहीं बदलता.","An ORM maps tables to classes and rows to objects. SQLAlchemy keeps code clean, avoids SQL injection and lets the same code run on SQLite and PostgreSQL."],
+["Tech Stack","Dependency Injection क्या है? Project में कहाँ use हुआ?","Function को जो चीज़ चाहिए (database session, current user) वो खुद नहीं बनाता, framework उसे दे देता है. FastAPI में Depends() से होता है. मेरे project में get_db, get_current_user और require_roles तीनों dependencies हैं. Endpoint सिर्फ़ लिखता है “मुझे manager_user चाहिए” और check अपने-आप हो जाता है.","A function declares what it needs and the framework supplies it. Here the DB session, current user and role check are all FastAPI dependencies."],
+["Tech Stack","Astro और React दोनों क्यों? सिर्फ़ React से नहीं होता?","हो जाता, पर Astro हर page की HTML build के समय बना देता है, तो page जल्दी खुलता है और routing file से अपने-आप बनती है. React सिर्फ़ उस हिस्से के लिए load होता है जो interactive है. मेरे 17 pages हैं, हर एक छोटी .astro file है जो एक React view को mount करती है.","Astro pre-builds HTML per route for fast loads and file-based routing; React is loaded only for the interactive view on each page."],
+["Tech Stack","Tailwind CSS क्या है? Bootstrap से क्या अलग?","Tailwind utility-first CSS framework है. इसमें छोटे-छोटे classes होते हैं जैसे p-4, text-lg, bg-blue-500, जिन्हें जोड़कर design बनता है. Bootstrap में बने-बनाए components मिलते हैं तो सब sites एक जैसी दिखती हैं; Tailwind में अपना design बनाने की आज़ादी है.","Tailwind is a utility-first framework where small classes are composed into custom designs; Bootstrap ships ready-made components."],
+["Tech Stack","Frontend backend से कैसे बात करता है?","fetch() से HTTP request भेजकर, JSON में. मैंने lib/api.js में एक API client लिखा है जो हर request में Authorization: Bearer token header लगाता है, और token expire हो जाए तो login page पर भेज देता है.","Through fetch calls with JSON; a small API client attaches the bearer token and handles expired sessions."],
+["Tech Stack","SQLite और PostgreSQL दोनों क्यों?","SQLite एक file वाला database है, install नहीं करना पड़ता, इसलिए development और tests के लिए बढ़िया. PostgreSQL असली server database है जो बहुत सारे users एक साथ संभालता है, इसलिए production/Docker के लिए. SQLAlchemy की वजह से code दोनों पर same चलता है, सिर्फ़ DATABASE_URL बदलता है.","SQLite needs no setup, so it suits development and tests; PostgreSQL handles concurrent production load. Only the DATABASE_URL changes."],
+
+// Database
+["Database","कितने tables हैं? कुछ के नाम बताओ.","18 tables. users, customers, products, discount_tiers, warehouses, inventory, quotations, quotation_lines, quotation_events, negotiation_messages, fulfillment_orders, fulfillment_lines, subscriptions, invoices, invoice_lines, payments, audit_logs, app_settings.","Eighteen tables across identity, master data, quotation, fulfilment, billing and governance."],
+["Database","Quotation और quotation_lines में क्या relation है?","One-to-many. एक quotation में कई lines (items) होती हैं. quotation_lines table में quotation_id foreign key है.","One-to-many; each line has a foreign key to its quotation."],
+["Database","Primary key और foreign key क्या होती है?","Primary key = हर row की unique पहचान (जैसे id). Foreign key = दूसरी table की primary key का reference, जिससे tables आपस में जुड़ती हैं. जैसे invoices.customer_id, customers.id को point करता है.","A primary key uniquely identifies a row; a foreign key references the primary key of another table."],
+["Database","Normalization क्या है? आपने किया?","Normalization मतलब data को इस तरह tables में बाँटना कि duplicate न हो और update में गड़बड़ न हो. जैसे customer का नाम हर quotation में नहीं लिखा, सिर्फ़ customer_id रखा. एक जगह जान-बूझकर copy रखा है: quotation line में price और cost का snapshot.","Yes; data is split to avoid redundancy, with one deliberate exception: the price snapshot on quotation lines."],
+["Database","Quotation line में price copy क्यों किया? ये तो duplicate data है.","जान-बूझकर. अगर सिर्फ़ product_id रखता और कल product का rate बढ़ जाता, तो पुरानी approved quotation का total भी बदल जाता, जो गलत है. Quotation एक legal document जैसा है, उसमें उस दिन का rate ही रहना चाहिए. इसे snapshot कहते हैं.","Deliberately: a quotation must keep the price of the day it was made, so a later catalogue change must not alter it."],
+["Database","Migration क्या होता है? Alembic क्या करता है?","Migration = database के structure में बदलाव की script (नई table, नया column). Alembic इन scripts को version के साथ रखता है, जैसे Git code को रखता है. 'alembic upgrade head' चलाओ तो database latest structure पर आ जाता है. इससे हर developer और server का database एक जैसा रहता है.","A migration is a versioned script for schema changes; Alembic applies them in order so every environment has the same schema."],
+["Database","पैसे के columns का data type क्या रखा?","Numeric (Decimal), float नहीं. Float में rounding error आती है, Numeric exact value store करता है.","Numeric, not float, so amounts are stored exactly."],
+["Database","Transaction क्या होता है? ACID बताओ.","Transaction = कई database काम जो या तो सब होंगे या एक भी नहीं. ACID: Atomicity (सब या कुछ नहीं), Consistency (rules नहीं टूटते), Isolation (एक transaction दूसरे को disturb नहीं करता), Durability (commit के बाद data पक्का). जैसे quotation accept होने पर order, invoice और subscription एक ही transaction में बनते हैं.","A transaction is an all-or-nothing unit of work. ACID is Atomicity, Consistency, Isolation and Durability."],
+
+// Security
+["Security","Password कैसे store करते हो?","bcrypt से hash करके. Hash एक-तरफ़ा होता है, उससे वापस password नहीं निकलता. bcrypt हर password में random salt जोड़ता है और जान-बूझकर धीमा है, तो brute force मुश्किल होता है. Login पर दिया हुआ password hash करके stored hash से compare करते हैं.","Passwords are hashed with bcrypt, which is one-way, salted and deliberately slow."],
+["Security","Hashing और encryption में फ़र्क?","Encryption दो-तरफ़ा है: key से वापस original मिल जाता है. Hashing एक-तरफ़ा है: वापस नहीं आ सकते. Password के लिए hashing सही है, क्योंकि हमें password वापस जानने की ज़रूरत ही नहीं, सिर्फ़ match करना है.","Encryption is reversible with a key; hashing is one-way. Passwords should be hashed."],
+["Security","Salt क्या होता है?","Hash करने से पहले password में जोड़ा गया random data. इससे दो users का password same हो तब भी hash अलग आता है, और पहले से बनी hash tables (rainbow tables) काम नहीं करतीं.","Random data added before hashing so identical passwords give different hashes and rainbow tables fail."],
+["Security","JWT क्या है? कैसे काम करता है?","JWT = JSON Web Token. Login सही होने पर server एक token बनाता है जिसमें user id, role और expiry होती है, और उसे secret key से sign करता है. Browser हर request में ये token भेजता है. Server signature check करके मान लेता है कि user कौन है. तीन हिस्से: header.payload.signature.","A signed token containing user id, role and expiry. The server verifies the signature on each request instead of storing sessions."],
+["Security","JWT के payload को कोई पढ़ सकता है? तो safe कैसे?","हाँ, payload सिर्फ़ Base64 encoded है, कोई भी पढ़ सकता है, इसलिए उसमें password जैसा secret नहीं रखते. Safe इसलिए है कि कोई उसे <b>बदल</b> नहीं सकता: role बदलते ही signature match नहीं होगा और server reject कर देगा.","The payload is readable but cannot be modified, because any change breaks the signature."],
+["Security","Session और JWT में क्या फ़र्क?","Session में server हर logged-in user की जानकारी अपने पास रखता है (stateful). JWT में जानकारी token के अंदर है, server कुछ याद नहीं रखता (stateless). JWT से server scale करना आसान है.","Sessions are stored on the server; a JWT carries the data itself, so the server stays stateless."],
+["Security","Authentication और Authorization में फ़र्क?","Authentication = तुम कौन हो (login). Authorization = तुम क्या कर सकते हो (permission). मेरे project में JWT authentication करता है और require_roles authorization.","Authentication verifies identity; authorization decides what that identity may do."],
+["Security","RBAC क्या है?","Role-Based Access Control. Permission user को सीधे नहीं, role को दी जाती है, और user को role मिलता है. जैसे 'Finance' role payment record कर सकता है. नया user आए तो बस role दे दो.","Permissions are attached to roles and users are assigned roles."],
+["Security","Login throttling क्या है? कैसे किया?","बार-बार गलत password डालने वालों को रोकना. मैंने हर email के लिए failed attempts का time रखा है. 5 minute में 8 बार गलत हुआ तो HTTP 429 देता हूँ. Limitation: ये memory में है, server restart पर reset हो जाता है; production में Redis use करना चाहिए.","Eight failed logins within five minutes return HTTP 429. It is in-memory, so Redis would be better in production."],
+["Security","SQL injection से कैसे बचे?","ORM (SQLAlchemy) use करके. वो parameterized queries बनाता है, यानी user का input SQL का हिस्सा नहीं बनता, सिर्फ़ value की तरह जाता है.","By using the ORM, which generates parameterized queries."],
+["Security","Customer को cost और margin क्यों नहीं दिखना चाहिए? कैसे रोका?","Customer को पता चल जाए कि हमारा margin 30% है तो वो और discount माँगेगा. मैंने customer के response के लिए अलग serializer बनाया है जो cost, margin, risk और internal approval trail हटा देता है. इसके लिए एक test भी है.","It would weaken the seller's negotiating position. A separate serializer strips these fields from customer responses, verified by a test."],
+["Security","CORS क्या है? आपको problem आई?","CORS = Cross-Origin Resource Sharing. Browser एक domain के page को दूसरे domain की API call करने से रोकता है जब तक server allow न करे. मेरे project में FastAPI ही frontend serve करता है, तो दोनों same origin पर हैं और production में CORS की ज़रूरत नहीं पड़ती. Development में Astro का proxy use किया.","Browsers block cross-domain API calls unless allowed. Here frontend and API share one origin, so CORS is not needed in production."],
+["Security","Portal link का token कैसे बनता है? कोई guess कर ले तो?","Python के secrets module से 192-bit random token (secrets.token_urlsafe(24)). 2 की घात 192 possibilities हैं, guess करना practically नामुमकिन. और quotation withdraw होते ही link बंद हो जाता है.","A 192-bit cryptographically random token; it stops working when the quotation is withdrawn."],
+
+// Pricing & Risk
+["Pricing & Risk","Float की जगह Decimal क्यों?","Computer float को binary में store करता है और 0.1 जैसी संख्या exactly नहीं लिख पाता. इसलिए 0.1 + 0.2 = 0.30000000000000004 आता है. सैकड़ों lines में ये छोटी error जुड़कर invoice का total गलत कर देती है. Decimal दशमलव को exactly रखता है, जैसे हम कागज़ पर हिसाब करते हैं.","Binary floats cannot represent decimal fractions exactly, and the errors add up. Decimal is exact, like manual arithmetic."],
+["Pricing & Risk","Margin कैसे निकालते हो?","Margin % = (Net − Cost) / Net × 100. Net मतलब discount के बाद, GST से पहले की रकम. Example: net ₹1,08,000, cost ₹80,000 → 28,000 / 1,08,000 = 25.93%.","Margin % = (net − cost) / net × 100, where net is after discount and before tax."],
+["Pricing & Risk","Margin और markup में फ़र्क?","Margin selling price पर निकलता है, markup cost पर. ₹80 का माल ₹100 में बेचा: margin = 20/100 = 20%, markup = 20/80 = 25%.","Margin is profit over selling price; markup is profit over cost."],
+["Pricing & Risk","Risk score कैसे निकलता है?","चार signals के points जोड़कर, max 100: (1) Policy से ज़्यादा discount, max 40. (2) Minimum margin से कम margin, max 30. (3) Credit limit के मुकाबले deal का size, max 25. (4) Net-30 से लंबे payment terms, max 15.","It is the sum of four capped signals: discount over policy (40), margin erosion (30), credit exposure (25) and payment terms (15)."],
+["Pricing & Risk","Thresholds 25 और 55 ही क्यों?","ये default values हैं, hard-coded नहीं. Database की app_settings table में हैं और Admin Governance screen से बदल सकता है. सोच ये थी कि छोटा-मोटा deviation (25 से कम) बिना रुकावट निकल जाए, और सिर्फ़ सच में risky deals Finance तक जाएँ.","They are configurable defaults stored in the database, chosen so that minor deviations pass and only truly risky deals reach Finance."],
+["Pricing & Risk","क्या risk score machine learning से निकलता है?","नहीं sir, ये rule-based formula है, ML नहीं. जान-बूझकर, क्योंकि approver को समझ आना चाहिए score क्यों आया और management rules बदल सके. ML model के लिए हज़ारों पुरानी deals का data भी चाहिए जो नई company के पास नहीं होता. Future scope में win-probability prediction रखा है.","No, it is a transparent rule-based formula, chosen for explainability; ML-based prediction is listed as future scope."],
+["Pricing & Risk","Value-weighted discount का क्या मतलब?","अगर ₹1 लाख की line पर 10% ज़्यादा discount है और ₹1,000 की line पर भी, तो दोनों बराबर risky नहीं हैं. इसलिए हर line के extra discount को उसकी value के हिसाब से weight देते हैं.","Each line's excess discount is weighted by its share of the deal value, so large lines count more."],
+["Pricing & Risk","GST कैसे लगाया?","हर line का अपना tax_rate है. GST net amount (discount के बाद) पर लगता है. Limitation: अभी एक ही rate है; CGST/SGST/IGST का बँटवारा नहीं किया, वो future scope में है.","GST is applied per line on the net amount. The CGST/SGST/IGST split is future work."],
+["Pricing & Risk","MRR और ARR क्या है?","MRR = Monthly Recurring Revenue, हर महीने subscription से आने वाली पक्की कमाई. ARR = Annual Recurring Revenue = MRR × 12. Quarterly plan को 3 से और annual को 12 से divide करके monthly में लाते हैं.","MRR is monthly subscription revenue; ARR is MRR × 12."],
+
+// Workflow
+["Workflow","State machine क्या है? यहाँ क्यों use किया?","ऐसा model जिसमें कोई चीज़ हमेशा तय states में से एक में होती है और तय transitions से ही state बदलती है. Quotation के 11 states हैं (draft, pending_manager, pending_finance, approved, sent, negotiating, accepted, rejected, declined, lost, expired). इससे गलत काम अपने-आप रुक जाते हैं, जैसे draft को सीधे accept नहीं कर सकते.","A model with fixed states and allowed transitions. It makes invalid actions impossible, such as accepting a draft."],
+["Workflow","Approval की routing कैसे तय होती है?","Quotation पर approved_level रखा है (0, 1 या 2). Risk score से required_level निकलता है. अगर required ≤ approved तो approved; नहीं तो level 1 बाकी हो तो pending_manager, वरना pending_finance. यही एक function पहली बार submit, manager approval और re-approval तीनों में काम आता है.","The required level from the risk score is compared with the level already approved; one function handles submission, approval and re-approval."],
+["Workflow","Rep अपनी quotation खुद approve कर ले तो?","नहीं कर सकता. Workflow में check है: actor.id == q.rep_id हो तो 403 'You cannot approve your own quotation'. इसे 'separation of duties' कहते हैं.","It is blocked with a 403; this is separation of duties."],
+["Workflow","Approved quotation edit क्यों नहीं होती?","क्योंकि approval किसी specific price पर मिला था. Edit allow करें तो approval के बाद कोई discount बढ़ा सकता है. इसलिए सिर्फ़ draft editable है; बदलाव के लिए 'duplicate' से नया version बनता है जो फिर से approval में जाता है.","Approval was given for specific numbers, so changes require a new version that goes through approval again."],
+["Workflow","Audit log क्या है? Quotation events से क्या अलग?","Quotation events एक quotation की दिखने वाली history है (submitted, approved, sent). Audit log पूरे system का record है: किसने, कब, क्या किया (user बनाया, policy बदली, payment record की). Audit log append-only है, application उसे कभी edit या delete नहीं करता.","Events are the visible history of one quotation; the audit log is a system-wide, append-only record of who did what."],
+["Workflow","Counter-offer के बाद क्या होता है?","Status 'negotiating' हो जाता है. Rep impact endpoint से नया total, margin और risk देखता है. Reject करे तो पुराना price रहता है और status वापस 'sent'. Accept करे तो discount लगता है, risk दोबारा निकलता है; अगर वो approved level के अंदर है तो सीधे customer के पास, नहीं तो वापस approval में.","The rep previews the impact. If accepted and the new risk is within the approved level it returns to the customer; otherwise it goes back for approval."],
+
+// Fulfilment
+["Fulfilment","Split fulfilment का algorithm क्या है?","Greedy algorithm. हर बार वो warehouse चुनता हूँ जो बचे हुए units में से सबसे ज़्यादा cover करे; tie हो तो जिसका shipping सस्ता. ऐसे repeat करता हूँ जब तक order पूरा न हो. जो न मिले वो backorder.","A greedy algorithm that repeatedly picks the warehouse covering the most outstanding units, breaking ties on shipping cost."],
+["Fulfilment","Greedy algorithm क्या होता है? हमेशा best answer देता है?","Greedy मतलब हर step पर जो अभी सबसे अच्छा दिखे वो चुन लो, आगे का मत सोचो. ये तेज़ और सरल है पर हमेशा optimal नहीं. मेरे case में कुछ warehouses के लिए अच्छा plan देता है. बहुत बड़े network के लिए integer programming बेहतर होगी, वो future scope है. Time complexity लगभग O(W² × P), W = warehouses, P = products.","It takes the locally best choice at each step. It is fast and good here, but not guaranteed optimal; integer programming is future scope."],
+["Fulfilment","Reserved stock क्या है?","Inventory में दो संख्या हैं: quantity (godown में कितना है) और reserved (कितना किसी order को promise हो चुका). Available = quantity − reserved. Accept पर reserved बढ़ता है; ship पर quantity और reserved दोनों घटते हैं. इससे एक ही माल दो लोगों को promise नहीं होता (overselling नहीं होती).","Inventory keeps quantity and reserved; available is the difference. Reserving on acceptance prevents overselling."],
+["Fulfilment","Backorder क्या है?","जब stock पूरा न हो तो बचा हुआ हिस्सा backorder बनता है, यानी 'माल आने पर भेजेंगे'. नया stock आने पर manager उसे allocate करता है और वो normal planned order बन जाता है.","Unfulfilled quantity waiting for stock; it is re-allocated when stock arrives."],
+["Fulfilment","Service या subscription ship होती है?","नहीं. Planner सिर्फ़ उन lines को लेता है जिनका product is_stocked है और जो subscription नहीं हैं. Services और subscriptions bill होती हैं, ship नहीं.","No, only stocked non-subscription lines are shipped; services and subscriptions are only billed."],
+
+// Billing
+["Billing","Proration क्या है? Example दो.","बीच महीने में शुरू हुई service का सिर्फ़ बचे दिनों का पैसा लेना. ₹6,000/month, 16 तारीख से, 30 दिन का महीना: बचे दिन = 30 − 16 + 1 = 15. Bill = 6000 × 15/30 = ₹3,000. अगली 1 तारीख से पूरा ₹6,000.","Charging only for the remaining days of the first period: ₹6,000 × 15/30 = ₹3,000."],
+["Billing","Idempotent का क्या मतलब? Billing में क्यों ज़रूरी?","Idempotent = एक ही काम कई बार करो तो भी नतीजा एक बार जैसा. Billing job गलती से दो बार चल जाए तो customer को दो bill नहीं जाने चाहिए. मैंने invoice बनते ही subscription की next_billing_date आगे बढ़ा दी, उसी transaction में. दूसरी बार चलने पर वो subscription 'due' ही नहीं मिलती.","Running it twice has the same effect as once, because the next billing date is advanced in the same transaction as the invoice."],
+["Billing","Invoice के status कौन-कौन से हैं?","issued, partially_paid, paid, void. Overdue अलग से store नहीं होता, निकाला जाता है: status issued या partially_paid हो और due date निकल चुकी हो.","issued, partially_paid, paid and void; overdue is derived from the due date."],
+["Billing","Balance से ज़्यादा payment डाल दें तो?","Reject हो जाता है: 'Payment exceeds the outstanding balance'. Zero/negative amount और void invoice पर payment भी reject.","It is rejected, as are non-positive amounts and payments on void invoices."],
+["Billing","Payment gateway लगाया है?","नहीं sir. अभी payment Finance user हाथ से record करता है (amount, method, reference). Razorpay जैसा gateway जोड़ना future scope में है.","No, payments are recorded manually; gateway integration is future scope."],
+
+// Testing
+["Testing","कितने tests हैं? किस तरह के?","56 backend tests: 17 unit tests (pricing, risk, proration, split planner) और 39 API tests (login, permissions, approval, negotiation, order-to-cash, billing, reports). इसके अलावा 2 browser scripts: smoke और role-journey.","56 backend tests (17 unit, 39 API) plus two browser scripts."],
+["Testing","Unit test और integration test में फ़र्क?","Unit test एक छोटे हिस्से (function) को अकेले check करता है, जैसे proration का formula. Integration/API test कई हिस्सों को साथ में check करता है, जैसे login → quotation बनाओ → submit → approve, असली HTTP request से.","A unit test checks one function in isolation; an integration test checks several parts working together through real requests."],
+["Testing","Tests किस database पर चलते हैं?","In-memory SQLite पर. हर test run में नया, खाली database बनता है, तो tests एक-दूसरे को disturb नहीं करते और तेज़ चलते हैं (लगभग 34 second).","On in-memory SQLite, created fresh for each run."],
+["Testing","Smoke test क्या होता है?","जल्दी वाला check कि मुख्य चीज़ें चल रही हैं या नहीं ('धुआँ तो नहीं निकल रहा'). मेरा smoke test हर page खोलता है और कोई console error या failed API call हो तो fail हो जाता है.","A quick check that the basics work: it opens every page and fails on any console or API error."],
+["Testing","कोई bug बताओ जो testing में पकड़ा गया.","Proration में: 31 तारीख से शुरू होने वाले subscription में अगला महीना 30 दिन का हो तो date गलत बनती थी. add_months function में month-end clamping जोड़ा और उसका test लिखा. दूसरा: float की वजह से line totals का जोड़ invoice total से नहीं मिलता था, Decimal से ठीक किया.","A month-end date bug in proration, fixed with clamping and a test; and rounding mismatches fixed by moving to Decimal."],
+["Testing","CI क्या है?","Continuous Integration. हर बार code push होने पर server अपने-आप tests चलाता है और build बनाता है. मेरे GitHub Actions workflow में दो jobs हैं: backend (56 tests + migration check) और frontend (production build). कुछ टूटे तो तुरंत पता चल जाता है.","Automated tests and builds on every push. Two jobs: backend tests with a migration check, and the frontend build."],
+
+// Deployment
+["Deployment","Docker क्या है? क्यों use किया?","Docker application को उसकी सारी ज़रूरतों (Python, libraries, code) के साथ एक डिब्बे (container) में pack करता है. फ़ायदा: 'मेरे laptop पर तो चल रहा था' वाली problem खत्म, जहाँ Docker है वहाँ same चलेगा.","Docker packages the app with all its dependencies into a container so it runs the same everywhere."],
+["Deployment","Multi-stage build क्या है?","Dockerfile में दो stages हैं. पहली में Node से frontend build होता है. दूसरी में Python image में backend और सिर्फ़ build किया हुआ frontend copy होता है. Node और node_modules final image में नहीं आते, तो image छोटी रहती है.","Stage one builds the frontend with Node; stage two is a Python image that copies only the built output, keeping the image small."],
+["Deployment","Image और container में फ़र्क?","Image = recipe/साँचा (read-only). Container = उस image से चलता हुआ instance. जैसे class और object.","An image is the read-only template; a container is a running instance of it."],
+["Deployment","docker-compose क्या करता है?","कई containers को एक साथ चलाता है. मेरी file में दो services हैं: PostgreSQL database और app. 'docker compose up --build' से दोनों शुरू हो जाते हैं और app database के healthy होने का इंतज़ार करता है.","It runs multiple containers together; here PostgreSQL and the app start with one command."],
+["Deployment","Project कहाँ host किया? कैसे?","Render पर, Docker web service के रूप में. Render GitHub repo से Dockerfile उठाकर image build करता है और चला देता है. Environment variables में SECRET_KEY और ENVIRONMENT=production set किए. Health check /api/health पर है.","On Render as a Docker web service built from the repository, with environment variables and a health check."],
+["Deployment","Environment variables क्यों use किए?","Secret key और database URL जैसी चीज़ें code में नहीं लिखनी चाहिए, वरना GitHub पर सबको दिख जाएँगी. इन्हें server पर environment variable में रखते हैं. साथ ही same code अलग-अलग जगह अलग settings से चल जाता है.","Secrets and per-environment settings must not be in code; they are supplied by the environment."],
+["Deployment","Git में कैसे काम किया?","Feature-wise छोटे commits, हर commit का साफ़ नाम, जैसे 'Add Decimal pricing engine and blended deal risk score'. कुल 29 commits. पहले backend foundation, फिर engines, फिर frontend, फिर tests और packaging.","Small feature-wise commits with clear messages, 29 in total."],
+
+// Internship / HR
+["Internship","Internship कहाँ और कब की?","Mitash Digital Solutions Pvt. Ltd., Jaipur के Web Development & Automation department में, 1 June 2026 से 31 July 2026 तक, यानी 2 महीने (9 हफ़्ते, 45 working days).","At Mitash Digital Solutions, Jaipur, in Web Development & Automation, from 1 June to 31 July 2026."],
+["Internship","दो महीने में काम कैसे बाँटा?","तीन phase में. Week 1–2: सीखना, data model और authentication. Week 3–6: backend engines (pricing, workflow, fulfilment, billing), reports, portal और tests. Week 7–9: frontend, browser tests, Docker, CI और documentation.","Three phases: learning and design, backend development, then frontend, testing and delivery."],
+["Internship","सबसे मुश्किल हिस्सा क्या था?","Negotiation के बाद re-approval. पहले counter-offer accept होते ही quotation सीधे customer के पास चली जाती थी, जो approval policy को bypass कर देता था. Quotation पर approved_level रखकर और उसे नए required_level से compare करके ठीक किया. दूसरा मुश्किल हिस्सा proration के edge cases थे (28/29/30/31 दिन, year-end).","Re-approval after negotiation, solved by storing the approved level; and proration edge cases."],
+["Internship","इस internship से क्या सीखा?","Technical: REST API design, ORM, authentication, React, testing, Docker. उससे ज़्यादा ये कि business rules को अलग service layer में रखो ताकि test हो सकें, और software में मुश्किल normal case नहीं, edge case होता है. Professional: छोटे commits, code review लेना, हफ़्ते का काम estimate करना.","Technical skills across the stack, the value of a testable service layer, attention to edge cases, and professional habits."],
+["Internship","Project की limitations क्या हैं?","(1) Login throttling memory में है. (2) Greedy planner हमेशा optimal नहीं. (3) सिर्फ़ INR, और GST का CGST/SGST/IGST split नहीं. (4) Email/SMS notification नहीं. (5) Payment gateway नहीं. (6) Free hosting पर SQLite है, तो restart पर demo data reset हो जाता है.","In-memory throttling, a greedy planner, single currency and tax rate, no notifications or payment gateway, and demo data that resets on free hosting."],
+["Internship","आगे क्या जोड़ोगे? (Future scope)","Payment gateway, email/SMS notifications, PDF और e-signature, पूरा GST support, multi-currency, Redis से shared rate limiting और scheduled billing, और पुरानी deals के data से win-probability prediction.","Payment gateway, notifications, PDF and e-signature, full GST, multi-currency, Redis-backed jobs and win-probability prediction."],
+["Internship","क्या ये data science / AI project है?","नहीं sir, ये full-stack web development project है. इसमें ML model नहीं है. Risk score एक rule-based formula है और reports database पर sums और averages हैं.","No, it is a full-stack web development project; the risk score is rule-based and the reports are aggregations."],
+["Internship","1000 users एक साथ आ जाएँ तो चलेगा?","अभी के setup (एक process, SQLite) में नहीं. Scale करने के लिए: PostgreSQL, कई Uvicorn workers load balancer के पीछे (JWT stateless है तो ये आसान है), throttling के लिए Redis, और dashboard queries के लिए caching और database indexes.","Not as currently hosted. It would need PostgreSQL, multiple workers behind a load balancer, Redis and caching."],
+["Internship","पूरा code आपने खुद लिखा?","यहाँ सच बोलो. जो हिस्से तुमने खुद लिखे, जिनमें mentor ने मदद की, और जहाँ documentation या tools की मदद ली, साफ़ बताओ. Examiner को ये नहीं देखना कि तुमने हर line अकेले लिखी; उसे देखना है कि तुम्हें अपना project <b>समझ</b> आता है. इसलिए हर module का flow खुद समझा सको, यही असली तैयारी है.","Answer honestly about what you wrote, where you had help, and show that you understand every module."],
+];
+
+const cats=["All",...new Set(Q.map(q=>q[0]))];
+let cur="All", done={};
+try{done=JSON.parse(localStorage.getItem('df-done')||'{}')}catch(e){}
+const qa=$('qa'), catBox=$('cats');
+catBox.innerHTML=cats.map(c=>`<button class="fbtn${c==='All'?' on':''}" data-c="${c}">${c==='All'?'सभी':c} (${c==='All'?Q.length:Q.filter(q=>q[0]===c).length})</button>`).join('');
+catBox.onclick=e=>{const b=e.target.closest('.fbtn');if(!b)return;cur=b.dataset.c;[...catBox.children].forEach(x=>x.classList.toggle('on',x===b));render()};
+function render(){
+  const s=$('search').value.trim().toLowerCase();
+  const list=Q.map((q,i)=>[q,i]).filter(([q])=>(cur==='All'||q[0]===cur)&&(!s||q.join(' ').toLowerCase().includes(s)));
+  qa.innerHTML=list.map(([q,i])=>`<details class="q${done[i]?' done':''}" data-i="${i}"><summary><span>${q[1]}</span><span class="cat">${q[0]}</span></summary><div class="a"><div>${q[2]}</div><div class="en"><b>English:</b> ${q[3]}</div><div style="margin-top:10px"><button class="tbtn mark">${done[i]?'↺ फिर से practice':'✓ आ गया'}</button></div></div></details>`).join('')||'<p>कोई question नहीं मिला.</p>';
+  const d=Object.values(done).filter(Boolean).length;
+  $('count').textContent=`${list.length} questions दिख रहे हैं · कुल ${Q.length} · ${d} पूरे हो गए`;
+}
+qa.onclick=e=>{const b=e.target.closest('.mark');if(!b)return;const i=b.closest('details').dataset.i;done[i]=!done[i];try{localStorage.setItem('df-done',JSON.stringify(done))}catch(x){}render()};
+$('search').addEventListener('input',render);
+$('openall').onclick=()=>qa.querySelectorAll('details').forEach(d=>d.open=true);
+$('closeall').onclick=()=>qa.querySelectorAll('details').forEach(d=>d.open=false);
+render();
+</script>
+</body>
+</html>
